@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AYNI WEB | Portal de Levantamiento de Proyectos Web</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark">AW</span>
+        <div>
+          <h1>AYNI WEB</h1>
+          <p class="subtitle">Portal de información para tu página web</p>
+        </div>
+      </div>
+      <div class="header-meta">
+        <span id="projectIdBadge" class="badge-id" title="Identificador automático del proyecto">ID: AAAA-MM-ID</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-layout">
+    <!-- VISTA CLIENTE -->
+    <div id="clientWorkspace" class="client-workspace">
+      <nav class="stepper" aria-label="Pasos del formulario">
+        <button type="button" class="step-item is-active" data-step="1">
+          <span class="step-num">1</span>
+          <span class="step-text">
+            <strong>Tema e Inspiración</strong>
+            <small id="status-1" class="step-status">Pendiente</small>
+          </span>
+        </button>
+
+        <button type="button" class="step-item" data-step="2">
+          <span class="step-num">2</span>
+          <span class="step-text">
+            <strong>Datos de Contacto y Negocio</strong>
+            <small id="status-2" class="step-status">Pendiente</small>
+          </span>
+        </button>
+
+        <button type="button" class="step-item" data-step="3">
+          <span class="step-num">3</span>
+          <span class="step-text">
+            <strong>Conozcamos lo que haces</strong>
+            <small id="status-3" class="step-status">Pendiente</small>
+          </span>
+        </button>
+
+        <button type="button" class="step-item" data-step="4">
+          <span class="step-num">4</span>
+          <span class="step-text">
+            <strong>Secciones de la página</strong>
+            <small id="status-4" class="step-status">Pendiente</small>
+          </span>
+        </button>
+
+        <button type="button" class="step-item" data-step="5">
+          <span class="step-num">5</span>
+          <span class="step-text">
+            <strong>Algo Básico del Diseño</strong>
+            <small id="status-5" class="step-status">Pendiente</small>
+          </span>
+        </button>
+      </nav>
+
+      <section class="form-panel">
+        <!-- PASO 1 -->
+        <article class="step-card is-visible" data-step-panel="1">
+          <div class="card-header">
+            <span class="step-tag">Paso 1 de 5</span>
+            <h2>Tema e Inspiración</h2>
+            <p>Selecciona la categoría principal de tu proyecto y comparte enlaces de páginas que te gusten como referencia.</p>
+          </div>
+
+          <div class="form-group">
+            <label for="themeCategory">Categoría del tema</label>
+            <select id="themeCategory" name="themeCategory">
+              <option value="">Selecciona una categoría...</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <div class="group-header">
+              <label>Enlaces de inspiración</label>
+              <button type="button" class="btn btn-secondary btn-sm" id="addInspirationUrlBtn">+ Agregar otro enlace</button>
+            </div>
+            <div id="inspirationUrlsList" class="dynamic-list"></div>
+          </div>
+
+          <div class="card-footer">
+            <span id="savedMsg-1" class="save-feedback" aria-live="polite"></span>
+            <button type="button" class="btn btn-primary" data-save-step="1">Guardar Paso 1</button>
+          </div>
+        </article>
+
+        <!-- PASO 2 -->
+        <article class="step-card" data-step-panel="2">
+          <div class="card-header">
+            <span class="step-tag">Paso 2 de 5</span>
+            <h2>Datos de Contacto y del Negocio</h2>
+            <p>Completa la información principal de tu marca y tus canales de atención.</p>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="contactName">Nombre completo (responsable) <span class="req">*</span></label>
+              <input type="text" id="contactName" required placeholder="Ej. Laura Gómez" />
+            </div>
+
+            <div class="form-group">
+              <label for="docId">CC o NIT <span class="req">*</span></label>
+              <input type="text" id="docId" required placeholder="Ej. 1020304050 o 900123456-7" />
+            </div>
+
+            <div class="form-group">
+              <label for="brandName">Nombre de marca o comercial <span class="req">*</span></label>
+              <input type="text" id="brandName" required placeholder="Ej. Estudio Jurídico Gómez" />
+            </div>
+
+            <div class="form-group">
+              <label for="businessType">Tipo de negocio <span class="req">*</span></label>
+              <select id="businessType" required>
+                <option value="">Selecciona una opción...</option>
+                <option value="Profesional independiente">Profesional independiente</option>
+                <option value="Consultorio">Consultorio</option>
+                <option value="Tienda">Tienda</option>
+                <option value="Restaurante o café">Restaurante o café</option>
+                <option value="Empresa">Empresa</option>
+                <option value="Otros ( especifique)">Otros ( especifique)</option>
+              </select>
+            </div>
+
+            <div class="form-group is-hidden" id="otherBusinessTypeWrap">
+              <label for="otherBusinessType">Especifica el tipo de negocio <span class="req">*</span></label>
+              <input type="text" id="otherBusinessType" placeholder="Escribe tu tipo de negocio" />
+            </div>
+
+            <div class="form-group">
+              <label for="coverageArea">Ciudad y barrio o zona de cobertura <span class="req">*</span></label>
+              <input type="text" id="coverageArea" required placeholder="Ej. Bogotá, Chapinero / Cobertura nacional" />
+            </div>
+
+            <div class="form-group">
+              <label for="serviceModality">Modalidad de atención</label>
+              <select id="serviceModality">
+                <option value="">Selecciona una modalidad...</option>
+                <option value="Solo presencial">Solo presencial</option>
+                <option value="Solo virtual">Solo virtual</option>
+                <option value="Mixto">Mixto</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="address">Dirección</label>
+              <input type="text" id="address" placeholder="Ej. Calle 72 # 10-34, Oficina 402" />
+            </div>
+
+            <div class="form-group">
+              <label for="phoneWhatsapp">WhatsApp o teléfono principal</label>
+              <input type="tel" id="phoneWhatsapp" placeholder="Ej. +57 300 123 4567" />
+            </div>
+
+            <div class="form-group">
+              <label for="locationDetails">Ubicación</label>
+              <input type="text" id="locationDetails" placeholder="Enlace de Google Maps o punto de referencia" />
+            </div>
+
+            <div class="form-group">
+              <label for="schedule">Horarios de atención</label>
+              <input type="text" id="schedule" placeholder="Ej. Lunes a viernes 8:00 a.m. - 6:00 p.m." />
+            </div>
+
+            <div class="form-group">
+              <label for="email">Correo electrónico</label>
+              <input type="email" id="email" placeholder="contacto@tunegocio.com" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Redes sociales (marca las que tienes y pega su enlace)</label>
+            <div class="social-grid" id="socialNetworksContainer"></div>
+          </div>
+
+          <div class="card-footer">
+            <span id="savedMsg-2" class="save-feedback" aria-live="polite"></span>
+            <button type="button" class="btn btn-primary" data-save-step="2">Guardar Paso 2</button>
+          </div>
+        </article>
+
+        <!-- PASO 3 -->
+        <article class="step-card" data-step-panel="3">
+          <div class="card-header">
+            <span class="step-tag">Paso 3 de 5</span>
+            <h2>Conozcamos lo que haces</h2>
+            <p>Cuéntanos tus servicios clave, a quién ayudas y qué te diferencia.</p>
+          </div>
+
+          <div class="form-group">
+            <div class="group-header">
+              <label>Servicios principales (3 iniciales, puedes agregar hasta 3 más)</label>
+              <button type="button" class="btn btn-secondary btn-sm" id="addServiceBtn">+ Agregar servicio adicional</button>
+            </div>
+            <div id="servicesList" class="dynamic-list"></div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="idealClient">Cliente ideal</label>
+              <textarea id="idealClient" rows="3" placeholder="¿A quién van dirigidos tus servicios o productos?"></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="differentiator">Diferenciador principal</label>
+              <textarea id="differentiator" rows="3" placeholder="¿Por qué deberían elegirte frente a otras opciones?"></textarea>
+            </div>
+          </div>
+
+          <div class="card-footer">
+            <span id="savedMsg-3" class="save-feedback" aria-live="polite"></span>
+            <button type="button" class="btn btn-primary" data-save-step="3">Guardar Paso 3</button>
+          </div>
+        </article>
+
+        <!-- PASO 4: SECCIONES DE LA PÁGINA (INDEPENDIENTE) -->
+        <article class="step-card" data-step-panel="4">
+          <div class="card-header">
+            <span class="step-tag">Paso 4 de 5</span>
+            <h2>Secciones de la página</h2>
+            <p>Define las secciones que tendrá tu página (por ejemplo: Nosotros, Servicios, Contacto, Nuestro Equipo, Carta, Preguntas Frecuentes, Cómo llegar). Indica el nombre de cada sección y describe la información que contendrá. Por ejemplo:</p>
+          </div>
+
+          <div class="reference-image-box">
+            <img src="secciones.jpg" alt="Ejemplo visual de secciones de una página web" class="secciones-example-img" />
+          </div>
+
+          <div class="sections-helper-box">
+            <label for="sectionHelperCategory">No sabes cuales definir, te ayudamos, selecciona tu categoría:</label>
+            <select id="sectionHelperCategory">
+              <option value="">Selecciona una categoría para ver sugerencias...</option>
+            </select>
+            <div id="sectionHelperOutput" class="section-helper-output is-hidden" aria-live="polite"></div>
+          </div>
+
+          <div class="form-group">
+            <div class="group-header">
+              <label>Secciones definidas para tu página</label>
+              <button type="button" class="btn btn-secondary btn-sm" id="addPageSectionBtn">+ Agregar sección</button>
+            </div>
+            <div id="pageSectionsList" class="dynamic-list"></div>
+          </div>
+
+          <div class="card-footer">
+            <span id="savedMsg-4" class="save-feedback" aria-live="polite"></span>
+            <button type="button" class="btn btn-primary" data-save-step="4">Guardar Paso 4</button>
+          </div>
+        </article>
+
+        <!-- PASO 5: ALGO BÁSICO DEL DISEÑO -->
+        <article class="step-card" data-step-panel="5">
+          <div class="card-header">
+            <span class="step-tag">Paso 5 de 5</span>
+            <h2>Algo Básico del Diseño</h2>
+            <p>Define tus preferencias visuales y adjunta las fotos que usarás en tu sitio web.</p>
+          </div>
+
+          <div class="form-group">
+            <label for="colorReferences">Referencias de color</label>
+            <input type="text" id="colorReferences" placeholder="Ej. Azul marino, blanco y dorado / Colores de mi logo" />
+          </div>
+
+          <div class="form-group">
+            <label>Dirección de arte</label>
+            <div class="radio-grid">
+              <label class="choice-card">
+                <input type="radio" name="artDirection" value="Minimalista y limpio" />
+                <span>Minimalista y limpio</span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="artDirection" value="Elegante y corporativo" />
+                <span>Elegante y corporativo</span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="artDirection" value="Cálido y cercano" />
+                <span>Cálido y cercano</span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="artDirection" value="Moderno y llamativo" />
+                <span>Moderno y llamativo</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="group-header">
+              <label>Fotos para tu página (se nombrarán automáticamente foto1, foto2, foto3...)</label>
+              <button type="button" class="btn btn-secondary btn-sm" id="addPhotoItemBtn">+ Agregar foto</button>
+            </div>
+            <div id="photosList" class="dynamic-list"></div>
+          </div>
+
+          <div class="card-footer">
+            <span id="savedMsg-5" class="save-feedback" aria-live="polite"></span>
+            <button type="button" class="btn btn-primary" data-save-step="5">Guardar Paso 5</button>
+          </div>
+
+          <div class="export-box">
+            <h3>Constancia de registro</h3>
+            <p>Cuando hayas guardado tus pasos, puedes descargar una constancia en PDF con toda la información enviada.</p>
+            <div class="export-actions">
+              <button type="button" class="btn btn-outline" id="downloadConstanciaPdfBtn">Descargar constancia en PDF</button>
+            </div>
+            <p id="exportFeedback" class="save-feedback" aria-live="polite"></p>
+          </div>
+        </article>
+      </section>
+    </div>
+
+    <!-- PANEL DE AGENCIA -->
+    <section id="agencyPanel" class="agency-panel is-hidden" aria-label="Panel de Agencia">
+      <div class="agency-topbar">
+        <div>
+          <span class="step-tag">Uso interno</span>
+          <h2>Panel de Agencia — Consulta y Configuración Técnica</h2>
+          <p>Consulta la carpeta <code>WebSites/&lt;ID&gt;</code> en Google Drive y añade las definiciones estratégicas de agencia al archivo <code>.md</code>.</p>
+        </div>
+        <button type="button" class="btn btn-outline" id="exitAgencyBtn">Volver al formulario</button>
+      </div>
+
+      <div class="agency-grid">
+        <div class="agency-card">
+          <h3>1. Conexión y búsqueda por ID</h3>
+
+          <div class="form-group">
+            <label for="agencyWebhookInput">URL de aplicación web (Google Apps Script)</label>
+            <div class="inline-field">
+              <input type="url" id="agencyWebhookInput" placeholder="https://script.google.com/macros/s/.../exec" />
+              <button type="button" class="btn btn-secondary btn-sm" id="saveAgencyWebhookBtn">Guardar URL</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="lookupProjectIdInput">ID del proyecto (carpeta dentro de WebSites)</label>
+            <div class="inline-field">
+              <input type="text" id="lookupProjectIdInput" placeholder="Ej. 2026-12-1020304050" />
+              <button type="button" class="btn btn-primary btn-sm" id="loadProjectByIdBtn">Cargar ID</button>
+            </div>
+          </div>
+
+          <p id="agencyLookupStatus" class="save-feedback" aria-live="polite"></p>
+
+          <hr class="agency-divider" />
+
+          <h3>2. Definición técnica y estratégica de Agencia</h3>
+
+          <div class="form-group">
+            <label>Navegación desde el menú superior (selecciona solo uno)</label>
+            <div class="radio-grid">
+              <label class="choice-card">
+                <input type="checkbox" class="agency-nav-mode-checkbox" value="One-page" />
+                <span>One-page</span>
+              </label>
+              <label class="choice-card">
+                <input type="checkbox" class="agency-nav-mode-checkbox" value="Multipágina" />
+                <span>Multipágina</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Objetivo de la página (selección múltiple)</label>
+            <div class="radio-grid">
+              <label class="choice-card">
+                <input type="checkbox" class="agency-goal-checkbox" value="Conseguir clientes" />
+                <span>Conseguir clientes</span>
+              </label>
+              <label class="choice-card">
+                <input type="checkbox" class="agency-goal-checkbox" value="Recibir citas" />
+                <span>Recibir citas</span>
+              </label>
+              <label class="choice-card">
+                <input type="checkbox" class="agency-goal-checkbox" value="Mostrar servicios" />
+                <span>Mostrar servicios</span>
+              </label>
+              <label class="choice-card">
+                <input type="checkbox" class="agency-goal-checkbox" value="Vender" />
+                <span>Vender</span>
+              </label>
+              <label class="choice-card">
+                <input type="checkbox" class="agency-goal-checkbox" value="Informar" />
+                <span>Informar</span>
+              </label>
+              <label class="choice-card">
+                <input type="checkbox" class="agency-goal-checkbox" value="Posicionar marca" />
+                <span>Posicionar marca</span>
+              </label>
+              <label class="choice-card">
+                <input type="checkbox" id="agencyGoalOtherChk" class="agency-goal-checkbox" value="Otro" />
+                <span>Otro</span>
+              </label>
+            </div>
+            <div id="agencyGoalOtherWrap" class="form-group is-hidden" style="margin-top: 0.65rem; margin-bottom: 0;">
+              <label for="agencyGoalOtherText">Especifica otro objetivo</label>
+              <input type="text" id="agencyGoalOtherText" placeholder="Escribe el objetivo adicional de la página" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="agencyRefinement">Refinamiento</label>
+            <textarea id="agencyRefinement" rows="4" placeholder="Incluye información adicional a tener en cuenta en la creación de la página."></textarea>
+          </div>
+
+          <div class="export-actions" style="margin-bottom: 1rem;">
+            <button type="button" class="btn btn-primary" id="appendAgencyToClientBtn">Adicionar Agencia a Cliente</button>
+          </div>
+          <p id="agencyAppendFeedback" class="save-feedback" aria-live="polite"></p>
+
+          <hr class="agency-divider" />
+
+          <div class="photos-meta-box">
+            <h4>Fotos anexas en la carpeta</h4>
+            <p id="agencyPhotosSummary" class="muted-text">Aún no se ha cargado ningún proyecto.</p>
+            <div id="agencyPhotosTableWrap"></div>
+          </div>
+        </div>
+
+        <div class="agency-card">
+          <div class="group-header">
+            <h3>3. Contenido del archivo Markdown (.md)</h3>
+            <div class="export-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="copyAgencyMdBtn">Copiar .md</button>
+              <button type="button" class="btn btn-outline btn-sm" id="downloadAgencyMdBtn">Descargar .md</button>
+            </div>
+          </div>
+          <textarea id="agencyMarkdownViewer" class="md-viewer" rows="26" readonly placeholder="Aquí aparecerá el contenido del archivo .md guardado en Google Drive..."></textarea>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>AYNI WEB</span>
+      <button type="button" id="footerAgencyTrigger" class="agency-link">agencia</button>
+    </div>
+  </footer>
+
+  <!-- Modal acceso Agencia -->
+  <dialog id="agencyAuthDialog" class="auth-dialog">
+    <form method="dialog" id="agencyAuthForm" class="auth-form">
+      <h3>Acceso Agencia</h3>
+      <p>Ingresa la clave para consultar proyectos en Google Drive.</p>
+      <div class="form-group">
+        <label for="agencyPasscodeInput">Clave de acceso</label>
+        <input type="password" id="agencyPasscodeInput" required placeholder="••••••••" />
+      </div>
+      <p id="agencyAuthError" class="error-text"></p>
+      <div class="auth-actions">
+        <button type="button" class="btn btn-outline btn-sm" id="closeAgencyAuthBtn">Cancelar</button>
+        <button type="submit" class="btn btn-primary btn-sm">Ingresar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
