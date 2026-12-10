@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AYNI WEB — Cuéntanos sobre tu negocio para crear tu página web</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-lockup">
+        <img src="assets/logo.png" alt="Logo AYNI WEB" class="brand-logo" />
+        <div class="brand-titles">
+          <span class="brand-name">AYNI WEB</span>
+          <h1 class="main-title">Cuéntanos sobre tu negocio para crear tu página web</h1>
+        </div>
+      </div>
+      <div class="header-meta">
+        <span class="id-badge" id="projectIdBadge">ID: Pendiente (AAAA-MM-CC/NIT)</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- VISTA CLIENTE -->
+    <div id="clientWorkspace" class="client-layout">
+      <aside class="sidebar" aria-label="Secciones del formulario">
+        <p class="sidebar-label">Pasos de registro</p>
+        <nav class="step-nav" id="stepNav">
+          <button type="button" class="step-item is-active" data-step="1">
+            <span class="step-num">1</span>
+            <span class="step-text">Selecciona un tema</span>
+            <span class="step-status" id="status-1">Pendiente</span>
+          </button>
+          <button type="button" class="step-item" data-step="2">
+            <span class="step-num">2</span>
+            <span class="step-text">Datos de Contacto y del Negocio</span>
+            <span class="step-status" id="status-2">Pendiente</span>
+          </button>
+          <button type="button" class="step-item" data-step="3">
+            <span class="step-num">3</span>
+            <span class="step-text">Conozcamos lo que haces</span>
+            <span class="step-status" id="status-3">Pendiente</span>
+          </button>
+          <button type="button" class="step-item" data-step="4">
+            <span class="step-num">4</span>
+            <span class="step-text">Cuéntanos algo básico del diseño</span>
+            <span class="step-status" id="status-4">Pendiente</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer-box">
+          <p class="small-muted">Descarga tu constancia en PDF con la información registrada.</p>
+          <button type="button" class="btn-primary btn-full" id="downloadConstanciaPdfBtn">
+            Descargar constancia en PDF
+          </button>
+          <div id="exportFeedback" class="feedback-msg" role="status" aria-live="polite"></div>
+        </div>
+      </aside>
+
+      <section class="content-panel" id="formContainer">
+        <!-- PASO 1 -->
+        <article class="step-card is-visible" data-step-panel="1">
+          <div class="card-header">
+            <h2>1. Selecciona un tema</h2>
+            <p>Elige la categoría principal de tu actividad y comparte páginas que te sirvan de inspiración.</p>
+          </div>
+
+          <div class="form-group">
+            <label for="themeCategory">Categoría del tema <span class="req">*</span></label>
+            <select id="themeCategory" name="themeCategory" required>
+              <option value="">Selecciona una categoría...</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Inspiración: copia algún link de una página que te guste</label>
+            <p class="help-text">Puedes agregar uno o varios enlaces de sitios web cuya estructura, estilo o enfoque te gusten.</p>
+            <div id="inspirationUrlsList" class="dynamic-list"></div>
+            <button type="button" class="btn-secondary" id="addInspirationUrlBtn">+ Agregar enlace de inspiración</button>
+          </div>
+
+          <div class="card-actions">
+            <button type="button" class="btn-save-step" data-save-step="1">Guardar paso 1</button>
+            <span class="step-saved-msg" id="savedMsg-1"></span>
+          </div>
+        </article>
+
+        <!-- PASO 2 -->
+        <article class="step-card" data-step-panel="2">
+          <div class="card-header">
+            <h2>2. Datos de Contacto y del Negocio</h2>
+            <p>Registra los datos del responsable y la información básica de tu marca.</p>
+          </div>
+
+          <fieldset class="sub-block">
+            <legend>Contacto</legend>
+            <div class="grid-2">
+              <div class="form-group">
+                <label for="contactName">Nombre completo (responsable) <span class="req">*</span></label>
+                <input type="text" id="contactName" name="contactName" placeholder="Ej. Laura Gómez Restrepo" required />
+              </div>
+              <div class="form-group">
+                <label for="docId">CC o NIT (Para registro y constancia) <span class="req">*</span></label>
+                <input type="text" id="docId" name="docId" placeholder="Ej. 1020304050 o 900123456-7" required />
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="sub-block">
+            <legend>Datos de la marca</legend>
+
+            <div class="visual-subcard">
+              <h3 class="visual-subcard-title">Identidad y cobertura</h3>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label for="brandName">Nombre de marca o comercial <span class="req">*</span></label>
+                  <input type="text" id="brandName" name="brandName" placeholder="Ej. Bufete Gómez & Asociados" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="businessType">Tipo de negocio <span class="req">*</span></label>
+                  <select id="businessType" name="businessType" required>
+                    <option value="">Selecciona una opción...</option>
+                    <option value="Legal/firma de abogados/contadores/consultores">Legal/firma de abogados/contadores/consultores</option>
+                    <option value="Salud / médicos / Fisioterapeutas / profesionales de salud">Salud / médicos / Fisioterapeutas / profesionales de salud</option>
+                    <option value="Cafés /restaurantes / comidas">Cafés /restaurantes / comidas</option>
+                    <option value="Belleza /Spa/estéticas/manicuristas">Belleza /Spa/estéticas/manicuristas</option>
+                    <option value="Servicios / Ingeniería / otros">Servicios / Ingeniería / otros</option>
+                    <option value="Comercios /ferreterías / celulares/otros">Comercios /ferreterías / celulares/otros</option>
+                    <option value="Comercio / Tiendas /Ropa">Comercio / Tiendas /Ropa</option>
+                    <option value="Otros ( especifique)">Otros ( especifique)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group is-hidden" id="otherBusinessTypeWrap">
+                <label for="otherBusinessType">Especifica tu tipo de negocio <span class="req">*</span></label>
+                <input type="text" id="otherBusinessType" name="otherBusinessType" placeholder="Escribe el tipo de negocio" />
+              </div>
+
+              <div class="grid-2">
+                <div class="form-group">
+                  <label for="coverageArea">Ciudad y barrio o zona de cobertura <span class="req">*</span></label>
+                  <input type="text" id="coverageArea" name="coverageArea" placeholder="Ej. Bogotá, Chapinero / o Virtual: Colombia y Latam" required />
+                  <small class="help-text">Si es virtual especifique si es Ciudad, país, Latam, etc.</small>
+                </div>
+
+                <div class="form-group">
+                  <label for="serviceModality">Modalidad de atención</label>
+                  <select id="serviceModality" name="serviceModality">
+                    <option value="">Selecciona una modalidad...</option>
+                    <option value="Punto físico, oficina">Punto físico, oficina</option>
+                    <option value="remoto, virtual">remoto, virtual</option>
+                    <option value="Domicilio">Domicilio</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="visual-subcard">
+              <h3 class="visual-subcard-title">Ubicación y contacto directo</h3>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label for="address">Dirección</label>
+                  <input type="text" id="address" name="address" placeholder="Ej. Calle 72 # 10-34, Oficina 402" />
+                </div>
+
+                <div class="form-group">
+                  <label for="phoneWhatsapp">WhatsApp o teléfono principal</label>
+                  <input type="tel" id="phoneWhatsapp" name="phoneWhatsapp" placeholder="Ej. +57 300 000 0000" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="locationDetails">Ubicación</label>
+                <p class="help-text">
+                  Si tienes más información escríbela, tal como: Escribe ayudas de ubicación para llegar, Cómo llegan: rutas de transporte, parqueadero - Enlace de Google Maps si ya lo tienes
+                </p>
+                <textarea id="locationDetails" name="locationDetails" rows="3"></textarea>
+              </div>
+            </div>
+
+            <div class="visual-subcard">
+              <h3 class="visual-subcard-title">Horarios, correo y redes sociales</h3>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label for="schedule">Horarios de atención (Opcional)</label>
+                  <input type="text" id="schedule" name="schedule" placeholder="Ej. Lunes a viernes de 8:00 a. m. a 6:00 p. m." />
+                </div>
+
+                <div class="form-group">
+                  <label for="email">Correo electrónico (Opcional)</label>
+                  <input type="email" id="email" name="email" placeholder="Ej. contacto@tunegocio.com" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Redes sociales</label>
+                <p class="help-text">Marca las redes que utilices y escribe el enlace de cada red.</p>
+                <div id="socialNetworksContainer" class="social-grid"></div>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="card-actions">
+            <button type="button" class="btn-save-step" data-save-step="2">Guardar paso 2</button>
+            <span class="step-saved-msg" id="savedMsg-2"></span>
+          </div>
+        </article>
+
+        <!-- PASO 3 -->
+        <article class="step-card" data-step-panel="3">
+          <div class="card-header">
+            <h2>3. Conozcamos lo que haces</h2>
+            <p>Detalla tus servicios, a quién le hablas, qué te hace diferente y qué secciones tendrá tu sitio.</p>
+          </div>
+
+          <fieldset class="sub-block">
+            <legend>Conociendo tu marca / empresa</legend>
+
+            <div class="form-group">
+              <label>Servicios principales (3 a 6)</label>
+              <p class="help-text">Completa Servicio 1, Servicio 2 y Servicio 3. Usa el botón + para agregar más hasta 6.</p>
+              <div id="servicesList" class="dynamic-list"></div>
+              <button type="button" class="btn-secondary" id="addServiceBtn">+ Agregar servicio</button>
+            </div>
+
+            <div class="form-group">
+              <label for="idealClient">Cliente ideal</label>
+              <textarea id="idealClient" name="idealClient" rows="3" placeholder="Ej. Familias de la zona, mujeres entre 30 y 55 años, dueños de pymes, personas en edad de pensión..."></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="differentiator">Diferenciador principal</label>
+              <textarea id="differentiator" name="differentiator" rows="3" placeholder="Cuéntanos cuál es tu diferenciador principal (evita palabras genéricas como precio o calidad)."></textarea>
+            </div>
+          </fieldset>
+
+          <fieldset class="sub-block">
+            <legend>Secciones</legend>
+            <p class="help-text">Define las secciones que tendrá tu página (por ejemplo: Nosotros, Servicios, Contacto, Nuestro Equipo, Carta, Preguntas Frecuentes, Cómo llegar). Indica el nombre de cada sección y describe la información que contendrá.</p>
+
+            <div id="pageSectionsList" class="dynamic-list"></div>
+            <button type="button" class="btn-secondary" id="addPageSectionBtn">+ Agregar sección</button>
+
+            <div class="form-group mt-16">
+              <label>¿Cómo quieres que se naveguen las secciones desde el menú superior?</label>
+              <p class="help-text">Selecciona únicamente una de las dos opciones.</p>
+              <div class="radio-like-group">
+                <label class="choice-option">
+                  <input type="checkbox" class="nav-mode-checkbox" name="navMode" value="Como páginas separadas (por pestañas)" />
+                  <span>Como páginas separadas (por pestañas)</span>
+                </label>
+                <label class="choice-option">
+                  <input type="checkbox" class="nav-mode-checkbox" name="navMode" value="Todo hacia abajo en una sola página" />
+                  <span>Todo hacia abajo en una sola página</span>
+                </label>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="card-actions">
+            <button type="button" class="btn-save-step" data-save-step="3">Guardar paso 3</button>
+            <span class="step-saved-msg" id="savedMsg-3"></span>
+          </div>
+        </article>
+
+        <!-- PASO 4 -->
+        <article class="step-card" data-step-panel="4">
+          <div class="card-header">
+            <h2>4. Cuéntanos algo básico del diseño</h2>
+            <p>Comparte tus preferencias de color, dirección de arte y las imágenes que deseas incluir.</p>
+          </div>
+
+          <div class="form-group">
+            <label for="colorReferences">Colores que te gustan o ya usa tu marca</label>
+            <p class="help-text">
+              Referencia de paleta inicial:
+              <a href="https://coolors.co/8d6b94-b185a7-c3a29e-e8dbc5-fff4e9" target="_blank" rel="noopener noreferrer">
+                https://coolors.co/8d6b94-b185a7-c3a29e-e8dbc5-fff4e9
+              </a>
+            </p>
+            <p class="help-text">
+              Con la barra espaciadora encuentra la paleta de colores de referencia, ve a la parte superior derecha en “Exportar”, y copia la Url y pégala en acá abajo.<br />
+              <strong>Recuerda escoger una sola paleta.</strong>
+            </p>
+            <textarea id="colorReferences" name="colorReferences" rows="6" class="textarea-large" placeholder="Pega aquí la URL exportada de la paleta elegida o los códigos de color de tu marca..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>¿Qué sensación o dirección de arte prefieres?</label>
+            <div class="art-direction-grid">
+              <label class="art-card">
+                <input type="radio" name="artDirection" value="Sobrio y ejecutivo" />
+                <div class="art-card-body">
+                  <strong>🏛️ Sobrio y ejecutivo</strong>
+                  <span>Elegante y editorial; ideal para firmas legales, contables y consultoría.</span>
+                </div>
+              </label>
+
+              <label class="art-card">
+                <input type="radio" name="artDirection" value="Limpio y confiable" />
+                <div class="art-card-body">
+                  <strong>🩺 Limpio y confiable</strong>
+                  <span>Claro y sereno; ideal para clínicas, odontología, salud y bienestar.</span>
+                </div>
+              </label>
+
+              <label class="art-card">
+                <input type="radio" name="artDirection" value="Cálido o moderno" />
+                <div class="art-card-body">
+                  <strong>✨ Cálido o moderno</strong>
+                  <span>Acogedor y visual; ideal para cafés, gastronomía, estética y comercios.</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <fieldset class="sub-block">
+            <legend>¿Tienes fotos?</legend>
+            <p class="help-text">Sube tus fotos una a una. Cada archivo se identificará como <code>foto1</code>, <code>foto2</code>, <code>foto3</code>, etc., y podrás indicar en qué parte de la página la quieres.</p>
+
+            <div id="photosList" class="dynamic-list"></div>
+            <button type="button" class="btn-secondary" id="addPhotoItemBtn">+ Agregar foto (foto1, foto2...)</button>
+          </fieldset>
+
+          <div class="card-actions">
+            <button type="button" class="btn-save-step" data-save-step="4">Guardar paso 4</button>
+            <span class="step-saved-msg" id="savedMsg-4"></span>
+          </div>
+        </article>
+      </section>
+    </div>
+
+    <!-- VISTA AGENCIA (protegida por clave desde el pie de página) -->
+    <section id="agencyPanel" class="agency-workspace is-hidden" aria-label="Panel de agencia">
+      <div class="step-card is-visible">
+        <div class="card-header agency-header">
+          <div>
+            <h2>Panel de agencia — Carpeta WebSites</h2>
+            <p>Carga el ID de un proyecto para consultar su archivo Markdown y revisar las fotos anexas en Google Drive.</p>
+          </div>
+          <button type="button" class="btn-secondary" id="exitAgencyBtn">Volver al formulario</button>
+        </div>
+
+        <div class="visual-subcard">
+          <h3 class="visual-subcard-title">Conexión con Google Apps Script</h3>
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="agencyWebhookInput">URL de la aplicación web de Google Apps Script</label>
+            <div class="inline-row">
+              <input type="url" id="agencyWebhookInput" placeholder="https://script.google.com/macros/s/.../exec" />
+              <button type="button" class="btn-secondary" id="saveAgencyWebhookBtn">Guardar URL</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="visual-subcard">
+          <h3 class="visual-subcard-title">Carga el ID</h3>
+          <p class="help-text">Ingresa el ID del proyecto (por ejemplo <code>2026-12-1020304050</code>) para buscar su carpeta específica dentro de <code>WebSites</code> en Google Drive.</p>
+          <div class="inline-row">
+            <input type="text" id="lookupProjectIdInput" placeholder="Ej. 2026-12-1020304050" />
+            <button type="button" class="btn-primary" id="loadProjectByIdBtn">Cargar ID</button>
+          </div>
+          <div id="agencyLookupStatus" class="feedback-msg" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="visual-subcard">
+          <h3 class="visual-subcard-title">Contenido Markdown (.md) del ID</h3>
+          <textarea id="agencyMarkdownViewer" rows="14" readonly placeholder="Aquí se mostrará el contenido del archivo .md cargado desde la carpeta del ID..."></textarea>
+          <div class="card-actions">
+            <button type="button" class="btn-secondary" id="copyAgencyMdBtn">Copiar .md</button>
+            <button type="button" class="btn-secondary" id="downloadAgencyMdBtn">Descargar .md</button>
+          </div>
+        </div>
+
+        <div class="visual-subcard" style="margin-bottom:0;">
+          <h3 class="visual-subcard-title">Fotos anexas en la carpeta del ID</h3>
+          <div id="agencyPhotosSummary" class="feedback-msg">Sin ID cargado.</div>
+          <div id="agencyPhotosTableWrap" class="table-responsive mt-16"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span><strong>AYNI WEB</strong> — Todos los derechos reservados.</span>
+      <button type="button" class="footer-secret-link" id="footerAgencyTrigger" title="Acceso agencia">agencia</button>
+    </div>
+  </footer>
+
+  <!-- Modal de clave para acceso agencia -->
+  <dialog id="agencyAuthDialog" class="modal-box">
+    <div class="modal-header">
+      <h3>Acceso agencia</h3>
+      <button type="button" id="closeAgencyAuthBtn" class="btn-close" aria-label="Cerrar">×</button>
+    </div>
+    <form id="agencyAuthForm" class="modal-body">
+      <div class="form-group">
+        <label for="agencyPasscodeInput">Clave de acceso</label>
+        <input type="password" id="agencyPasscodeInput" required autocomplete="off" />
+        <small class="help-text">Clave por defecto: <code>ayni2026</code></small>
+      </div>
+      <div id="agencyAuthError" class="error-msg" role="alert"></div>
+      <div class="card-actions">
+        <button type="submit" class="btn-primary">Ingresar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
